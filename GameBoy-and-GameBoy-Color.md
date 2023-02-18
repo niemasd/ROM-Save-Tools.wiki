@@ -33,3 +33,10 @@
 | `0xFF00` | `0xFF7F` | I/O Registers                                         |
 | `0xFF80` | `0xFFFE` | High RAM (HRAM)                                       |
 | `0xFFFF` | `0xFFFF` | Interrupt Enable (IE) Register                        |
+
+# Save Formats
+TODO
+
+# Sources
+* http://gameboy.mongenel.com/dmg/asmmemmap.html
+* https://gbdev.io/pandocs/The_Cartridge_Header.html
