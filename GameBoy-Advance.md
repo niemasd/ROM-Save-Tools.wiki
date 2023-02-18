@@ -3,9 +3,11 @@ TODO
 
 # Save Formats
 ## VisualBoyAdvance Save State (`.sgm`)
+The actual `.sgm` file is a gzip-compressed binary file. The decompressed binary file has the following layout:
+
 |   Start  |    End   | Label                                                 |
 | :------: | :------: | :---------------------------------------------------- |
-| `0x0000` | `0x0003` | Save Game Version (4-byte signed `int`)               |
+| `0x0000` | `0x0003` | Save Game Version (4-byte little-endian signed `int`) |
 | TODO | TODO | TODO |
 
 ### Sources
