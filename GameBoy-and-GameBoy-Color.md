@@ -35,7 +35,8 @@
 | `0xFFFF` | `0xFFFF` | Interrupt Enable (IE) Register                        |
 
 # Save Formats
-TODO
+## Static RAM (SRAM) Dump (`.sav`/`.srm`)
+This is a literal dump of all 32,768 bytes that come after the ROM/cartridge (`0x8000-0xFFFF` in the [Memory Map](#memory-map)).
 
 # Sources
 * http://gameboy.mongenel.com/dmg/asmmemmap.html
