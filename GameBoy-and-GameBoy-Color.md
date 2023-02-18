@@ -1,4 +1,6 @@
 # Memory Map
+`[0x0000, 0x7FFF]` are the ROM banks (i.e., on the cartridge), and `[0x8000, 0xFFFF]` are the rest of the memory.
+
 |   Start  |    End   | Label                                           |
 | :------: | :------: | :---------------------------------------------- |
 | `0x0000` | `0x00FF` | Restart and Interrupt Vector Table              |
