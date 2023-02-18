@@ -1,1 +1,1 @@
-Welcome to the ROM-Save-Tools wiki!
+This Wiki will store notes I take about the various memory layouts and file formats I will be playing with.
