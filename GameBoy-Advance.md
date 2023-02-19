@@ -5,13 +5,13 @@ TODO
 ## VisualBoyAdvance Save State (`.sgm`)
 The actual `.sgm` file is a gzip-compressed binary file. The decompressed binary file has the following layout:
 
-| Size (bytes) | Label                                                                |
-| -----------: | :------------------------------------------------------------------- |
-|            4 | Save Game Version (4-byte little-endian signed `int`)                |
-|           16 | ROM Name/Title (16-byte `0`-terminated ASCII string)                 |
-|            4 | Use BIOS? (`bool` as 4-byte little-endian signed `int`)              |
-|          180 | `reg` = 45-length array of 4-byte `reg_pair` objects                 |
-|            4 | Save Game `struct` — `DISPCNT` (2-byte little-endian `unsigned int`) |
+| Size (bytes) | Label                                                                  |
+| -----------: | :--------------------------------------------------------------------- |
+|            4 | Save Game Version (4-byte little-endian signed integer)                |
+|           16 | ROM Name/Title (16-byte `0`-terminated ASCII string)                   |
+|            4 | Use BIOS? (`bool` as 4-byte little-endian signed integer)              |
+|          180 | `reg` = 45-length array of 4-byte `reg_pair` objects                   |
+|            4 | Save Game `struct` — `DISPCNT` (2-byte little-endian unsigned integer) |
 
 ### Sources
 * https://github.com/visualboyadvance-m/visualboyadvance-m/blob/f1d3f631d214b8337e1b98fde2b01c867ede1214/src/gba/GBA.cpp
