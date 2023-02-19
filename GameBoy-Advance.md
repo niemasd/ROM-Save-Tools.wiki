@@ -126,6 +126,7 @@ The actual `.sgm` file is a gzip-compressed binary file. The decompressed binary
 |            4 | Save Game `struct` — `armNextPC` (4-byte little-endian unsigned integer)          |
 |            4 | Save Game `struct` — `armMode` (4-byte little-endian signed integer)              |
 |            4 | Save Game `struct` — `coreOptions.saveType` (4-byte little-endian signed integer) |
+|            4 | VERSION 3+: Stop State? (boolean as 4-byte little-endian signed integer)          |
 
 ### Sources
 * https://github.com/visualboyadvance-m/visualboyadvance-m/blob/f1d3f631d214b8337e1b98fde2b01c867ede1214/src/gba/GBA.cpp
