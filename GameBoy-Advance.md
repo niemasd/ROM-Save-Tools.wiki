@@ -10,7 +10,7 @@ The actual `.sgm` file is a gzip-compressed binary file. The decompressed binary
 | `0x0000` | `0x0003` | Save Game Version (4-byte little-endian signed `int`)   |
 | `0x0004` | `0x0013` | ROM Name/Title (16-byte `0`-terminated ASCII string)    |
 | `0x0014` | `0x0017` | Use BIOS? (`bool` as 4-byte little-endian signed `int`) |
-| `0x0018` | TODO | TODO
+| `0x0018` | `0x00CB` | `reg` = 45-length array of 4-byte `reg_pair` objects    |
 
 reg_pair: https://github.com/visualboyadvance-m/visualboyadvance-m/blob/8f1b5dae904a48a10b1a27ff6f1de72d451454a6/src/gba/GBA.h#L69-L97
 
