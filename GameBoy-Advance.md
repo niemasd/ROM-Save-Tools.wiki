@@ -147,6 +147,10 @@ The actual `.sgm` file is a gzip-compressed binary file. The decompressed binary
 |            4 | Flash Save Data `struct` — `flashState` (4-byte little-endian signed integer)                  |
 |            4 | Flash Save Data `struct` — `flashReadState` (4-byte little-endian signed integer)              |
 |            4 | ***VERSION 5+:*** Flash Save Data `struct` — `flashSize` (4-byte little-endian signed integer) |
+|            4 | ***VERSION 7+:*** Flash Save Data `struct` — `flashBank` (4-byte little-endian signed integer) |
+|            4 | Flash Save Data `struct` — `flashState` (4-byte little-endian signed integer)                  |
+|       65,536 | ***VERSION <5:*** Flash Save Data `struct` — `flashSaveMemory` (raw bytes)                     |
+|      131,072 | ***VERSION 5+:*** Flash Save Data `struct` — `flashSaveMemory` (raw bytes)                     |
 
 ### Sources
 * https://github.com/visualboyadvance-m/visualboyadvance-m/blob/f1d3f631d214b8337e1b98fde2b01c867ede1214/src/gba/GBA.cpp
