@@ -128,6 +128,20 @@ The actual `.sgm` file is a gzip-compressed binary file. The decompressed binary
 |            4 | Save Game `struct` — `coreOptions.saveType` (4-byte little-endian signed integer) |
 |            4 | ***VERSION 3+:*** Stop State? (boolean as 4-byte little-endian signed integer)    |
 |            4 | ***VERSION 4+:*** IRQ Tricks (4-byte little-endian signed integer)                |
+|       32,768 | Internal RAM (IRAM)                                                               |
+|        1,024 | Palette RAM (PRAM)                                                                |
+|      262,144 | Work RAM (WRAM)                                                                   |
+|      131,072 | Video RAM (VRAM)                                                                  |
+|        1,024 | Object Attribute Memory (OAM)                                                     |
+|      153,600 | PIX                                                                               |
+|        1,024 | Input/Output Memory (IOMEM)                                                       |
+|            4 | EEPROM Save Data `struct` — `eepromMode` (4-byte little-endian signed integer)    |
+|            4 | EEPROM Save Data `struct` — `eepromByte` (4-byte little-endian signed integer)    |
+|            4 | EEPROM Save Data `struct` — `eepromBits` (4-byte little-endian signed integer)    |
+|            4 | EEPROM Save Data `struct` — `eepromAddress` (4-byte little-endian signed integer) |
+|            4 | EEPROM Save Data `struct` — `eepromInUse` (1-byte boolean)                        |
+|          512 | EEPROM Save Data `struct` — `eepromData` (raw bytes)                              |
+|           16 | EEPROM Save Data `struct` — `eepromBuffer` (raw bytes)                            |
 
 ### Sources
 * https://github.com/visualboyadvance-m/visualboyadvance-m/blob/f1d3f631d214b8337e1b98fde2b01c867ede1214/src/gba/GBA.cpp
