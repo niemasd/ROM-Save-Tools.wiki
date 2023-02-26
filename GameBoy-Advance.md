@@ -6,7 +6,7 @@ TODO
 The actual `.sgm` file is a gzip-compressed binary file. The decompressed binary file has the following layout:
 
 | Size (bytes) | Label                                                                                          |
-| -----------: | :--------------------------------------------------------------------------------              |
+| -----------: | :--------------------------------------------------------------------------------------------- |
 |            4 | Save Game Version (4-byte little-endian signed integer)                                        |
 |           16 | ROM Name/Title (16-byte `0`-terminated ASCII string)                                           |
 |            4 | Use BIOS? (boolean as 4-byte little-endian signed integer)                                     |
@@ -151,6 +151,44 @@ The actual `.sgm` file is a gzip-compressed binary file. The decompressed binary
 |            4 | Flash Save Data `struct` — `flashState` (4-byte little-endian signed integer)                  |
 |       65,536 | ***VERSION <5:*** Flash Save Data `struct` — `flashSaveMemory` (raw bytes)                     |
 |      131,072 | ***VERSION 5+:*** Flash Save Data `struct` — `flashSaveMemory` (raw bytes)                     |
+|         TODO | TODO FIGURE OUT SOUND                                                                          |
+|            4 | ***VERSION >1:*** Cheat List — Number of Cheats *c* (4-byte little-endian signed integer)      |
+|        80*c* | ***VERSION <9:*** Cheat List — Cheats                                                          |
+|    1,327,104 | ***VERSION 9+:*** Cheat List — Cheats                                                          |
+
+### Cheats List
+The `.sgm` Cheats List (VBA version >1) has two possible formats. Both formats start with a 4-byte little-endian signed integer representing the number of cheats *c*.
+
+#### Version <9
+Each cheat is represented as an 80-byte `struct` as follows, and there are exactly *c* of them.
+
+| Size (bytes) | Label                                                     |
+| -----------: | :-------------------------------------------------------- |
+|            4 | Code (4-byte little-endian signed integer)                |
+|            4 | Size (4-byte little-endian signed integer)                |
+|            4 | Status (4-byte little-endian signed integer)              |
+|            4 | Enabled? (boolean as 4-byte little-endian signed integer) |
+|            4 | Address (4-byte little-endian unsigned integer)           |
+|            4 | Value (4-byte little-endian unsigned integer)             |
+|            4 | Old Value (4-byte little-endian unsigned integer)         |
+|           20 | Name (string)                                             |
+|           32 | Description (string)                                      |
+
+#### Version 9+
+Each cheat is represented as an 81-byte `struct` as follows, and there are exactly `MAX_CHEATS` = 16,384 of them (only the first *c* are valid; everything after is garbage data).
+
+| Size (bytes) | Label                                                     |
+| -----------: | :-------------------------------------------------------- |
+|            4 | Code (4-byte little-endian signed integer)                |
+|            4 | Size (4-byte little-endian signed integer)                |
+|            4 | Status (4-byte little-endian signed integer)              |
+|            1 | Enabled? (1-byte boolean)                                 |
+|            4 | Raw Address (4-byte little-endian unsigned integer)       |
+|            4 | Address (4-byte little-endian unsigned integer)           |
+|            4 | Value (4-byte little-endian unsigned integer)             |
+|            4 | Old Value (4-byte little-endian unsigned integer)         |
+|           20 | Name (string)                                             |
+|           32 | Description (string)                                      |
 
 ### Sources
 * https://github.com/visualboyadvance-m/visualboyadvance-m/blob/f1d3f631d214b8337e1b98fde2b01c867ede1214/src/gba/GBA.cpp
