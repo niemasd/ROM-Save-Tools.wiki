@@ -151,7 +151,71 @@ The actual `.sgm` file is a gzip-compressed binary file. The decompressed binary
 |            4 | Flash Save Data `struct` — `flashState` (4-byte little-endian signed integer)                               |
 |       65,536 | ***VERSION <5:*** Flash Save Data `struct` — `flashSaveMemory` (raw bytes)                                  |
 |      131,072 | ***VERSION 5+:*** Flash Save Data `struct` — `flashSaveMemory` (raw bytes)                                  |
-|         TODO | TODO FIGURE OUT SOUND                                                                                       |
+|            4 | ***VERSION >9:*** GBA State `struct` — `pcm[0].readIndex` (4-byte little-endian signed integer)             |
+|            4 | ***VERSION >9:*** GBA State `struct` — `pcm[0].count` (4-byte little-endian signed integer)                 |
+|            4 | ***VERSION >9:*** GBA State `struct` — `pcm[0].writeIndex` (4-byte little-endian signed integer)            |
+|           32 | ***VERSION >9:*** GBA State `struct` — `pcm[0].fifo` (raw bytes)                                            |
+|            4 | ***VERSION >9:*** GBA State `struct` — `pcm[0].dac` (4-byte little-endian signed integer)                   |
+|           16 | ***VERSION >9:*** GBA State `struct` — Room for Expansion (raw bytes)                                       |
+|            4 | ***VERSION >9:*** GBA State `struct` — `pcm[1].readIndex` (4-byte little-endian signed integer)             |
+|            4 | ***VERSION >9:*** GBA State `struct` — `pcm[1].count` (4-byte little-endian signed integer)                 |
+|            4 | ***VERSION >9:*** GBA State `struct` — `pcm[1].writeIndex` (4-byte little-endian signed integer)            |
+|           32 | ***VERSION >9:*** GBA State `struct` — `pcm[1].fifo` (raw bytes)                                            |
+|            4 | ***VERSION >9:*** GBA State `struct` — `pcm[1].dac` (4-byte little-endian signed integer)                   |
+|           16 | ***VERSION >9:*** GBA State `struct` — Room for Expansion (raw bytes)                                       |
+|           64 | ***VERSION >9:*** GBA State `struct` — `state.apu.regs` (raw bytes)                                         |
+|            4 | ***VERSION >9:*** GBA State `struct` — `state.apu.frame_time` (4-byte little-endian signed integer)         |
+|            4 | ***VERSION >9:*** GBA State `struct` — `state.apu.frame_phase` (4-byte little-endian signed integer)        |
+|            4 | ***VERSION >9:*** GBA State `struct` — `state.apu.sweep_freq` (4-byte little-endian signed integer)         |
+|            4 | ***VERSION >9:*** GBA State `struct` — `state.apu.sweep_delay` (4-byte little-endian signed integer)        |
+|            4 | ***VERSION >9:*** GBA State `struct` — `state.apu.sweep_enabled` (4-byte little-endian signed integer)      |
+|            4 | ***VERSION >9:*** GBA State `struct` — `state.apu.sweep_neg` (4-byte little-endian signed integer)          |
+|            4 | ***VERSION >9:*** GBA State `struct` — `state.apu.noise_divider` (4-byte little-endian signed integer)      |
+|            4 | ***VERSION >9:*** GBA State `struct` — `state.apu.wave_buf` (4-byte little-endian signed integer)           |
+|           16 | ***VERSION >9:*** GBA State `struct` — `state.apu.delay` (raw bytes)                                        |
+|           16 | ***VERSION >9:*** GBA State `struct` — `state.apu.length_ctr` (raw bytes)                                   |
+|           16 | ***VERSION >9:*** GBA State `struct` — `state.apu.phase` (raw bytes)                                        |
+|           16 | ***VERSION >9:*** GBA State `struct` — `state.apu.enabled` (raw bytes)                                      |
+|           12 | ***VERSION >9:*** GBA State `struct` — `state.apu.env_delay` (raw bytes)                                    |
+|           12 | ***VERSION >9:*** GBA State `struct` — `state.apu.env_volume` (raw bytes)                                   |
+|           12 | ***VERSION >9:*** GBA State `struct` — `state.apu.env_enabled` (raw bytes)                                  |
+|           52 | ***VERSION >9:*** GBA State `struct` — Room for Expansion (raw bytes)                                       |
+|            4 | ***VERSION >9:*** GBA State `struct` — `soundEnableFlag` (4-byte little-endian signed integer)              |
+|            4 | ***VERSION >9:*** GBA State `struct` — `soundTicks` (4-byte little-endian signed integer)                   |
+|           56 | ***VERSION >9:*** GBA State `struct` — Room for Expansion (raw bytes)                                       |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `soundPaused` (4-byte little-endian signed integer)              |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `soundPlay` (4-byte little-endian signed integer)                |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `soundTicks` (4-byte little-endian signed integer)               |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `SOUND_CLOCK_TICKS` (4-byte little-endian signed integer)        |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `soundLevel1` (4-byte little-endian signed integer)              |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `soundLevel2` (4-byte little-endian signed integer)              |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `soundBalance` (4-byte little-endian signed integer)             |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `soundMasterOn` (4-byte little-endian signed integer)            |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `soundIndex` (4-byte little-endian signed integer)               |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1On` (4-byte little-endian signed integer)                 |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1ATL` (4-byte little-endian signed integer)                |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1Skip` (4-byte little-endian signed integer)               |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1Index` (4-byte little-endian signed integer)              |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1Continue` (4-byte little-endian signed integer)           |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1EnvelopeVolume` (4-byte little-endian signed integer)     |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1EnvelopeATL` (4-byte little-endian signed integer)        |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1EnvelopeATLReload` (4-byte little-endian signed integer)  |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1EnvelopeUpDown` (4-byte little-endian signed integer)     |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1SweepATL` (4-byte little-endian signed integer)           |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1SweepATLReload` (4-byte little-endian signed integer)     |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1SweepSteps` (4-byte little-endian signed integer)         |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1SweepUpDown` (4-byte little-endian signed integer)        |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound1SweepStep` (4-byte little-endian signed integer)          |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound2On` (4-byte little-endian signed integer)                 |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound2ATL` (4-byte little-endian signed integer)                |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound2Skip` (4-byte little-endian signed integer)               |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound2Index` (4-byte little-endian signed integer)              |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound2Continue` (4-byte little-endian signed integer)           |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound2EnvelopeVolume` (4-byte little-endian signed integer)     |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound2EnvelopeATL` (4-byte little-endian signed integer)        |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound2EnvelopeATLReload` (4-byte little-endian signed integer)  |
+|            4 | ***VERSION 9-:*** Old GBA State `struct` — `sound2EnvelopeUpDown` (4-byte little-endian signed integer)     |
+| TODO | TODO CONTINUE OLD GBA STATE |
 |            4 | ***VERSION >1:*** Cheat List — Number of Cheats *c* (4-byte little-endian signed integer)                   |
 |        80*c* | ***VERSION <9:*** Cheat List — Cheats                                                                       |
 |    1,327,104 | ***VERSION 9+:*** Cheat List — Cheats                                                                       |
